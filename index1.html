@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Snagline on Dash Echo – Look. Say it. It’s logged.</title>
+<meta name="description" content="Concept: Snagline turns your site walk into a client-ready snag list, hands-free, on Dash Echo smart glasses.">
+<meta name="theme-color" content="#16140f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Snagline on Dash Echo – Walk the site. The snag list writes itself.">
+<meta property="og:description" content="Concept project: say the defect, Echo snaps one photo, your punch list builds itself.">
+<meta property="og:image" content="images/slide-1-hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📐</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16140f;--paper:#f5efe3;--chalk:#ff5a1f;--blue:#1d3bff;--mute:#6b665a;--card:#fffaf0;--line:#e2d9c6;--r:18px}
+@media(prefers-color-scheme:dark){:root{--ink:#f5efe3;--paper:#16140f;--card:#201d16;--line:#37332a;--mute:#a59f90}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 16px/1.55 Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);padding-bottom:88px;overflow-x:hidden;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1}
+h1{font-size:clamp(1.75rem,8vw,2.2rem);font-weight:800;margin-top:6px}
+h2{font-size:1.55rem;font-weight:800;margin-bottom:12px}h3{font-size:1.1rem}
+img,svg{max-width:100%;display:block}
+.wrap{max-width:560px;margin:auto;padding:0 18px}
+section{padding:38px 0}
+.tag{display:inline-block;font:700 .72rem/1 Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--chalk);margin-bottom:8px}
+.note{background:var(--ink);color:var(--paper);font-size:.75rem;text-align:center;padding:7px 10px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;color:#000;padding:8px;z-index:99}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.mini{position:fixed;top:0;left:0;right:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--line);transform:translateY(-110%);transition:transform .3s;padding:8px 18px;padding-top:calc(8px + env(safe-area-inset-top))}
+.mini.on{transform:none}
+.mini .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0}
+.mini b{font:800 1.05rem Fraunces}
+.car{position:relative;margin:14px 0 6px;overflow:hidden;border-radius:var(--r)}
+.track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.track.drag{scroll-snap-type:none;cursor:grabbing;user-select:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;position:relative;background:#2a261d}
+.slide svg,.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide img{-webkit-user-drag:none}
+.slide figcaption{position:absolute;left:12px;bottom:12px;right:12px;font:700 .85rem Inter;color:#fff;background:#000a;padding:8px 12px;border-radius:99px;width:fit-content;max-width:100%;backdrop-filter:blur(6px)}
+.dots{display:flex;justify-content:center;margin-top:6px}
+.dots button{width:30px;height:44px;background:none;border:0;cursor:pointer;display:grid;place-items:center}
+.dots i{width:8px;height:8px;border-radius:9px;background:var(--line);transition:.3s}
+.dots button[aria-current=true] i{width:22px;background:var(--chalk)}
+.price{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:14px 0}
+.price b{font:800 1.8rem Fraunces}.price s{color:var(--mute)}.price small{color:var(--mute);flex-basis:100%}
+.lead{color:var(--mute);font-size:1.05rem;margin-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:0;border-radius:99px;background:var(--chalk);color:#fff;font:700 1rem Inter;cursor:pointer;box-shadow:0 8px 22px #ff5a1f55;transition:transform .2s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:none;color:var(--ink);border:2px solid var(--ink);box-shadow:none}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--paper);border-top:1px solid var(--line);padding:10px 18px calc(10px + env(safe-area-inset-bottom))}
+.sticky .wrap{display:flex;gap:12px;align-items:center;padding:0}
+.sticky .btn{flex:1}.sticky small{line-height:1.25;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-top:14px}
+.quote{border-left:4px solid var(--chalk);font:700 1.1rem/1.4 Fraunces}
+.lab{display:block;margin-top:8px;font:400 .78rem Inter;color:var(--mute)}
+.phone{background:#0e0d0a;color:#f5efe3;border-radius:26px;padding:16px;min-height:430px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.msg{max-width:90%;padding:10px 14px;border-radius:16px;font-size:.92rem;animation:pop .35s both}
+.me{align-self:flex-end;background:var(--blue)}.me.typing:after{content:"▍";animation:bl .7s steps(1) infinite}
+.echo{align-self:flex-start;background:#2a2720}
+.logged{align-self:flex-start;background:var(--chalk);color:#fff;font:800 .85rem Inter;padding:6px 14px;border-radius:99px;animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
+.snags{border:1px solid #37332a;border-radius:14px;padding:10px;display:grid;gap:8px}
+.snags h4{font:700 .72rem Inter;letter-spacing:.1em;text-transform:uppercase;color:#a59f90}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.85rem;animation:pop .4s both}
+.row.new{background:#ff5a1f22;border-radius:8px;padding:4px}
+.chip{font:700 .68rem Inter;padding:3px 8px;border-radius:99px;background:#37332a;color:#f5efe3}
+.chip.hi{background:#c62828}.chip.md{background:#b9770e}.chip.lo{background:#2e7d32}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}}
+@keyframes bl{50%{opacity:0}}
+.steps{counter-reset:s;display:grid;gap:14px;padding:0}
+.steps li{list-style:none;counter-increment:s;padding-left:50px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:800 1rem Fraunces}
+.paper{background:#fff;color:#16140f;border-radius:10px;padding:16px;box-shadow:0 14px 40px #0004;transform:rotate(-1.2deg);border:1px solid #ddd}
+.paper header{display:flex;justify-content:space-between;gap:8px;border-bottom:2px solid var(--chalk);padding-bottom:8px;margin-bottom:10px;font:800 .95rem Fraunces}
+.paper header small{font:500 .7rem Inter;color:#777}
+.pr{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed #ddd;font-size:.83rem}
+.pr .th{flex:0 0 56px;height:56px;border-radius:8px;overflow:hidden}
+.pr .th svg{width:100%;height:100%}
+.pr .chip{color:#fff}.pr .chip.rm{background:#eee;color:#333}
+.pr div{display:flex;flex-direction:column;gap:4px;min-width:0}.pr span.t{font-weight:700}
+.ba{display:grid;gap:12px}.ba>div{border-radius:var(--r);padding:18px}
+.before{background:#ff5a1f1f;border:1px solid #ff5a1f55}.after{background:#1d3bff1a;border:1px solid #1d3bff55}
+ul.tick{padding:0}ul.tick li{list-style:none;padding:6px 0 6px 28px;position:relative}
+ul.tick li:before{content:"✓";position:absolute;left:0;color:var(--chalk);font-weight:800}
+.video{aspect-ratio:9/16;max-height:520px;margin:auto;border-radius:var(--r);background:linear-gradient(160deg,#16140f,#1d3bff);display:grid;place-items:center;color:#fff;text-align:center;padding:20px;overflow:hidden;position:relative}
+.video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:10px}
+summary{min-height:48px;padding:12px 16px;font-weight:700;cursor:pointer;display:flex;align-items:center}
+details p{padding:0 16px 16px;color:var(--mute)}
+.guar{background:var(--ink);color:var(--paper);border-radius:var(--r);padding:24px;text-align:center}
+footer{text-align:center;color:var(--mute);font-size:.8rem;padding:30px 18px}
+.rv{opacity:0;transform:translateY(24px);transition:.7s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.modal{position:fixed;inset:0;background:#000b;z-index:60;display:none;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}
+.sheet{background:var(--paper);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));animation:up .35s}
+@keyframes up{from{transform:translateY(60px);opacity:0}}
+.warn{background:#ffe08a;color:#3a2c00;padding:10px 12px;border-radius:10px;font-size:.85rem;font-weight:700;margin:12px 0}
+label{font-size:.85rem;font-weight:700;display:block;margin-top:8px}
+input{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;margin-top:4px;background:var(--card);color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="note">Concept project for the Dash Glasses assignment · no real payments · testimonials are samples</div>
+
+<div class="mini" id="mini" aria-hidden="true"><div class="wrap"><b>₹24,999 <small style="font:500 .75rem Inter;color:var(--mute)">Echo + Snagline</small></b><button class="btn" data-buy tabindex="-1">Buy Now</button></div></div>
+
+<header class="wrap">
+  <div class="car" role="region" aria-roledescription="carousel" aria-label="Snagline photos">
+    <div class="track" id="track" tabindex="0" aria-label="Swipe through 6 slides"></div>
+  </div>
+  <div class="dots" id="dots"></div>
+  <span class="tag">Snagline for Dash Echo</span>
+  <h1>Walk the site. The snag list writes itself.</h1>
+  <p class="lead">Say the defect, glance at it, move on. Echo snaps one photo and Snagline files it by room and priority.</p>
+  <div class="price"><b>₹24,999</b><s>₹29,999</s><small>Echo + Snagline bundle · concept price</small></div>
+  <button class="btn" data-buy style="width:100%">Buy Now</button>
+</header>
+
+<main class="wrap" id="main">
+<section class="rv"><span class="tag">The problem</span>
+<h2>Forty photos. Zero context.</h2>
+<p>You know the drive home. Forty photos in the gallery, three voice notes in WhatsApp, and a list you’ll rebuild at 11 PM from memory. Which crack was that? Which flat? Two weeks later the contractor says, “you never told me.”</p>
+<div class="card quote">“I can’t type while I’m on a ladder holding a tape.”<span class="lab">Sample / concept quote. Not from a real person.</span></div></section>
+
+<section class="rv"><span class="tag">Meet the user</span>
+<h2>Meera, 31, Jaipur</h2>
+<p>Three-person studio. Today: handover of a 3BHK in Vaishali Nagar, 62 things to check, a tape in one hand, a torch in the other. Her phone is in her back pocket, and that’s where it stays.</p><span class="lab">Fictional persona for this concept.</span></section>
+
+<section class="rv"><span class="tag">How it works</span>
+<h2>Say it. Snap it. Send it.</h2>
+<ol class="steps">
+<li><b>Say it.</b> “Hey Echo, snag: grout missing, kids’ bathroom.”</li>
+<li><b>Snap it.</b> Echo takes one still and logs it, and you hear “Logged” in your ear.</li>
+<li><b>Send it.</b> Snagline builds the list on your phone and shares it.</li></ol>
+<div class="phone" id="chat" aria-live="polite" aria-label="Hey Echo demo" style="margin-top:20px"></div>
+<button class="btn ghost" id="replay" style="margin-top:12px">↻ Replay demo</button></section>
+
+<section class="rv"><span class="tag">What the contractor gets</span>
+<h2>A list nobody can argue with</h2>
+<div class="paper" aria-label="Mock snag list PDF">
+<header><span>Snag list · 3BHK Vaishali Nagar</span><small>SAMPLE / MOCK</small></header>
+<div id="pdf"></div></div>
+<span class="lab">Mock-up for the concept. Not a real project.</span></section>
+
+<section class="rv"><span class="tag">Before / after</span>
+<div class="ba">
+<div class="before"><h3>Site visit today</h3><ul class="tick"><li>Photos, notes and WhatsApp in three places</li><li>Evening rebuild of the list</li><li>“I never got that message”</li></ul></div>
+<div class="after"><h3>With Snagline</h3><ul class="tick"><li>One list, one photo per item</li><li>Ready before you reach the car</li><li>One shared link, timestamps included</li></ul></div></div></section>
+
+<section class="rv"><span class="tag">Why glasses</span>
+<h2>Your hands are already full</h2>
+<ul class="tick"><li>Tape, torch, drawings and a ladder stay in your hands</li><li>One still per defect, from where you’re looking. No live video</li><li>Echo confirms quietly through open-ear speakers</li><li>The PDF and WhatsApp send happen on your phone</li></ul></section>
+
+<section class="rv"><span class="tag">See it</span>
+<div class="video"><video src="media/demo-reel.mp4" poster="images/slide-1-hero.jpg" controls playsinline preload="none" onerror="this.remove()"></video><p>Demo reel goes here<br><small>media/demo-reel.mp4</small></p></div></section>
+
+<section class="rv"><span class="tag">Sample / concept stories</span>
+<h2>What early users might say</h2>
+<div class="card">“I finished the walkthrough and the list was already on my phone.”<span class="lab">Sample / concept testimonial. Not a real customer.</span></div>
+<div class="card">“Photo per item ended the blame game.”<span class="lab">Sample / concept testimonial. Not a real customer.</span></div></section>
+
+<section class="rv"><span class="tag">FAQ</span>
+<h2>Fair questions</h2>
+<details><summary>Is it recording me or my client?</summary><p>No live video. Echo takes a still only when you ask for one. Tell your client and get their okay before you start, same as any site photos.</p></details>
+<details><summary>How does it work?</summary><p>Your voice and one photo go to Snagline, which tags the room and priority and adds it to your list.</p></details>
+<details><summary>Will it get things wrong?</summary><p>Sometimes. It can misread a photo, so you review the list on your phone before it goes out.</p></details>
+<details><summary>Battery?</summary><p>Concept page, so no figures here. They would come from Dash’s official specs.</p></details>
+<details><summary>Returns?</summary><p>Concept offer: 30 days. If it hasn’t saved you time on two site visits, send it back.</p></details></section>
+
+<section class="rv"><div class="guar"><h3>Two site visits. Thirty days. Or it goes back.</h3><p style="margin-top:8px;opacity:.8">Concept guarantee.</p><button class="btn" data-buy style="margin-top:16px">Buy Now</button></div></section>
+</main>
+
+<footer>Concept by Bhavy Watts · Not an official Dash Glasses product</footer>
+
+<div class="sticky"><div class="wrap"><small><b>Snagline + Echo</b><br>₹24,999</small><button class="btn" data-buy>Buy Now</button></div></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+<div class="sheet"><h2 id="mt">Checkout</h2>
+<div class="warn">Demo – no real payment. Nothing is charged.</div>
+<form id="form"><label for="em">Email for early-access updates</label>
+<input id="em" type="email" required autocomplete="email" placeholder="you@studio.com">
+<button class="btn" type="submit" style="width:100%;margin-top:12px">Place demo order</button></form>
+<button class="btn ghost" id="close" style="width:100%;margin-top:10px">Close</button>
+<p id="done" role="status" style="margin-top:12px"></p></div></div>
+
+<script>
+/* ===== OPTIONAL CONFIG (page works with both empty) ===== */
+const FORMSPREE_URL="";                      // e.g. "https://formspree.io/f/xxxxxxx" (leave "" to skip)
+const MAILTO="";                             // optional: put your email here to open a mail draft on submit
+/* ======================================== */
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const C="#ff5a1f",K="#16140f",B="#1d3bff",P="#f5efe3";
+const chalk=y=>`<path d="M-10 ${y} Q100 ${y-30} 200 ${y} T410 ${y-12}" stroke="${C}" stroke-width="5" stroke-dasharray="14 9" fill="none" stroke-linecap="round"/>`;
+const wall=`<rect width="400" height="500" fill="#2a261d"/><g stroke="#3a352a" stroke-width="2"><path d="M0 90h400M0 210h400M0 330h400M0 450h400"/></g>`;
+const glasses=`<g fill="none" stroke="${P}" stroke-width="7" stroke-linecap="round"><rect x="62" y="210" width="115" height="78" rx="32"/><rect x="223" y="210" width="115" height="78" rx="32"/><path d="M177 235q23-16 46 0M62 232l-34-14M338 232l34-14"/></g><circle cx="95" cy="222" r="5" fill="${C}"/>`;
+const tiles=(o=0)=>{let s="";for(let r=0;r<5;r++)for(let c=0;c<5;c++)s+=`<rect x="${c*80+(r%2?o:0)-20}" y="${r*80+60}" width="76" height="76" rx="3" fill="${(r+c)%2?"#d9cdb4":"#e6dcc6"}"/>`;return s};
+const crack=`<path d="M230 290l-18 34 22 20-14 38" stroke="${K}" stroke-width="4" fill="none" stroke-linejoin="round"/>`;
+const tagS=(x,y,t)=>`<g transform="translate(${x} ${y})"><rect width="${t.length*9+22}" height="30" rx="15" fill="${C}"/><text x="12" y="20" font-size="14" font-weight="700" fill="#fff" font-family="Inter,sans-serif">${t}</text></g>`;
+const scenes=[
+`${wall}<circle cx="320" cy="90" r="110" fill="${C}" opacity=".18"/>${chalk(170)}${glasses}${chalk(380)}<text x="200" y="440" text-anchor="middle" font-family="Fraunces,serif" font-size="30" font-weight="800" fill="${P}">snagline</text>`,
+`${wall}<g stroke="#8a7f66" stroke-width="8" stroke-linecap="round"><path d="M90 470L130 60M200 470L170 60"/><path d="M104 380h82M108 300h58M114 220h50M120 140h44" stroke-width="7"/></g><circle cx="300" cy="360" r="62" fill="${C}"/><circle cx="300" cy="360" r="28" fill="${K}"/><path d="M300 298v-40h60" stroke="#f1c40f" stroke-width="12" fill="none"/>${chalk(120)}`,
+`<rect width="400" height="500" fill="#2a261d"/><circle cx="200" cy="250" r="150" fill="none" stroke="${P}" stroke-width="12"/><circle cx="200" cy="250" r="95" fill="${K}"/><circle cx="200" cy="250" r="48" fill="${B}"/><circle cx="178" cy="228" r="12" fill="#fff" opacity=".7"/>${chalk(450)}${tagS(130,420,"1 still / defect")}`,
+`<rect width="400" height="500" fill="#2a261d"/>${tiles(40)}${crack}<rect x="240" y="150" width="24" height="24" rx="4" fill="${C}"/>${tagS(120,190,"Master bath · Med")}${chalk(60)}`,
+`${wall}<rect x="105" y="50" width="190" height="400" rx="30" fill="${K}" stroke="${P}" stroke-width="4"/>${[0,1,2,3,4].map(i=>`<rect x="124" y="${95+i*66}" width="152" height="52" rx="10" fill="#2a261d"/><rect x="132" y="${103+i*66}" width="36" height="36" rx="6" fill="#d9cdb4"/><rect x="178" y="${108+i*66}" width="${70-i*6}" height="8" rx="4" fill="${P}"/><rect x="178" y="${124+i*66}" width="40" height="8" rx="4" fill="${i%2?"#b9770e":C}"/>`).join("")}`,
+`${wall}<g transform="rotate(-6 150 250)"><rect x="60" y="110" width="190" height="270" rx="8" fill="${P}"/>${[0,1,2,3].map(i=>`<path d="M85 ${160+i*52}l10 10 18-22" stroke="${C}" stroke-width="5" fill="none"/><rect x="128" y="${150+i*52}" width="90" height="8" rx="4" fill="#8a7f66"/>`).join("")}</g><g transform="rotate(8 280 300)"><rect x="210" y="170" width="140" height="200" rx="8" fill="#fff" opacity=".95"/><rect x="226" y="195" width="100" height="8" rx="4" fill="#bbb"/><rect x="226" y="220" width="70" height="8" rx="4" fill="#bbb"/></g>${chalk(440)}`
+];
+const meta=[["slide-1-hero","Look. Say it. It’s logged.","Dash Echo smart glasses, front view, with an orange chalk line on a graph-paper background"],["slide-2-inuse","Both hands busy? Fine.","Dash Echo glasses resting on a site floor beside a ladder and a tape measure"],["slide-3-closeup","One still per defect","Close-up of the Dash Echo camera lens on the frame corner"],["slide-4-defect","“Hey Echo, snag: tile gap, master bath.”","Cracked tile circled in orange with a Master bath medium priority tag, Dash Echo side view below"],["slide-5-phone","List ready before you reach the car","Phone showing a snag list with tile photos, room names and priority chips, Dash Echo glasses below"],["slide-6-handover","No more “you never told me”","Two printed sample punch lists with Dash Echo glasses resting on them"]];
+const track=document.getElementById("track"),dots=document.getElementById("dots");
+meta.forEach((m,i)=>{const f=document.createElement("figure");f.className="slide";
+f.innerHTML=`<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${m[2]}">${scenes[i]}</svg><img src="images/${m[0]}.jpg" alt="${m[2]}" ${i?'loading="lazy"':""} draggable="false"><figcaption>${m[1]}</figcaption>`;
+f.querySelector("img").onerror=e=>{e.target.remove()};
+track.appendChild(f);
+const b=document.createElement("button");b.setAttribute("aria-label","Go to slide "+(i+1));b.innerHTML="<i></i>";b.onclick=()=>go(i);dots.appendChild(b)});
+const sl=[...track.children],ds=[...dots.children];
+function idx(){return Math.round(track.scrollLeft/(sl[0].offsetWidth+10))}
+function go(i){track.scrollTo({left:i*(sl[0].offsetWidth+10),behavior:reduce?"auto":"smooth"})}
+function upd(){const i=idx();ds.forEach((d,k)=>d.setAttribute("aria-current",k===i))}
+track.addEventListener("scroll",upd,{passive:true});upd();
+track.addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(Math.min(idx()+1,5));if(e.key==="ArrowLeft")go(Math.max(idx()-1,0))});
+let dn=false,sx=0,ss=0;
+track.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")return;dn=true;sx=e.clientX;ss=track.scrollLeft;track.classList.add("drag")});
+addEventListener("pointermove",e=>{if(dn)track.scrollLeft=ss-(e.clientX-sx)});
+addEventListener("pointerup",()=>{if(!dn)return;dn=false;track.classList.remove("drag");go(idx())});
+const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add("in")),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+const mini=document.getElementById("mini");
+addEventListener("scroll",()=>{const on=scrollY>520;mini.classList.toggle("on",on);mini.setAttribute("aria-hidden",!on);mini.querySelector("button").tabIndex=on?0:-1},{passive:true});
+const snags=[["#12","Living room","Switchboard cover loose","Hi"],["#13","Master bath","Tile gap at corner","Md"],["#14","Kids’ bath","Grout missing","Md"]];
+const pc={Hi:"hi",Md:"md",Lo:"lo"},pn={Hi:"High",Md:"Medium",Lo:"Low"};
+const thumb=i=>`<svg viewBox="0 0 400 400" style="filter:hue-rotate(${i*40}deg)" aria-hidden="true"><rect width="400" height="400" fill="#2a261d"/>${tiles(i*25).replace(/y="(\d+)"/g,(m,y)=>`y="${y-60}"`)}${i===1?crack:""}${i===0?`<rect x="150" y="120" width="100" height="150" rx="6" fill="#bbb"/><rect x="190" y="180" width="20" height="30" fill="${K}"/>`:""}</svg>`;
+document.getElementById("pdf").innerHTML=snags.map((s,i)=>`<div class="pr"><div class="th">${thumb(i)}</div><div><span class="t">${s[0]} ${s[2]}</span><span><span class="chip rm">${s[1]}</span> <span class="chip ${pc[s[3]]}">${pn[s[3]]}</span></span></div></div>`).join("");
+const chat=document.getElementById("chat");let tok=0;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const add=(cls,txt)=>{const d=document.createElement("div");d.className=cls;d.textContent=txt;chat.appendChild(d);return d};
+async function play(){const t=++tok;chat.innerHTML="";
+await sleep(400);if(t!==tok)return;
+const me=add("msg me typing","");const line="Hey Echo, snag: grout missing, kids’ bathroom.";
+for(const ch of line){if(t!==tok)return;me.textContent+=ch;await sleep(32)}
+me.classList.remove("typing");await sleep(500);if(t!==tok)return;
+add("msg echo","📷 One photo taken. Filed under Kids’ bath, medium priority.");await sleep(700);if(t!==tok)return;
+add("logged","Logged #14");await sleep(700);if(t!==tok)return;
+const box=document.createElement("div");box.className="snags";box.innerHTML="<h4>Snag list · live</h4>";chat.appendChild(box);
+for(let i=0;i<snags.length;i++){if(t!==tok)return;const s=snags[i];const r=document.createElement("div");r.className="row"+(i===2?" new":"");
+r.innerHTML=`<b>${s[0]}</b><span class="chip">${s[1]}</span><span>${s[2]}</span><span class="chip ${pc[s[3]]}">${pn[s[3]]}</span>`;box.appendChild(r);await sleep(650)}
+if(t!==tok)return;add("msg echo","Want me to send the list to your contractor?")}
+let played=false;new IntersectionObserver(e=>{if(e[0].isIntersecting&&!played){played=true;play()}},{threshold:.35}).observe(chat);
+document.getElementById("replay").onclick=play;
+const modal=document.getElementById("modal"),done=document.getElementById("done");let lastFocus;
+function openM(){lastFocus=document.activeElement;done.textContent="";modal.classList.add("open");document.getElementById("em").focus()}
+function closeM(){modal.classList.remove("open");lastFocus&&lastFocus.focus()}
+document.querySelectorAll("[data-buy]").forEach(b=>b.onclick=openM);
+document.getElementById("close").onclick=closeM;
+modal.onclick=e=>{if(e.target===modal)closeM()};
+addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("open"))closeM()});
+document.getElementById("form").onsubmit=async e=>{e.preventDefault();const em=document.getElementById("em").value;
+if(FORMSPREE_URL){try{await fetch(FORMSPREE_URL,{method:"POST",headers:{Accept:"application/json","Content-Type":"application/json"},body:JSON.stringify({email:em,source:"snagline-concept"})});done.textContent="Demo order placed, nothing was charged. You’re on the early-access list."}catch(_){done.textContent="Couldn’t reach the form. Please try again."}}
+else if(MAILTO){location.href=`mailto:${MAILTO}?subject=${encodeURIComponent("Snagline early access (concept)")}&body=${encodeURIComponent("Please add me to the early-access list: "+em)}`;done.textContent="Demo order placed, nothing was charged. Your email app should open to confirm."}
+else{done.textContent="Demo order placed. Nothing was charged and your email was not stored."}};
+</script>
+</body>
+</html>
